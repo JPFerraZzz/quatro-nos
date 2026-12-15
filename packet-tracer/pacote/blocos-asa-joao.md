@@ -13,19 +13,18 @@ Regras:
 ## A0. Diagnóstico (só leitura), em N1-FW1 e CENTRAL-FW1
 
 ```
-enable
 show version
 show interface ip brief
 show running-config policy-map
-show running-config service-policy
 ```
 
-Serve para confirmar as portas reais (Gi1/1 a Gi1/8) e se já existe `global_policy`.
+Serve para confirmar as portas reais (Gi1/1 a Gi1/8) e se já existe `global_policy`. A CLI já abre em modo privilegiado (`ciscoasa#`): o `enable` dá erro e não é preciso. `show running-config service-policy` também não existe nesta versão.
+
+Resultado em N1-FW1 (15/12/2026): ASA 9.6(1), portas Gi1/1 a Gi1/8 e Management1/1 confirmadas, `global_policy` existe com `inspect dns`, `ftp` e `tftp`, sem `inspect icmp`.
 
 ## B1. N1-FW1, base sem IPsec
 
 ```
-enable
 configure terminal
 hostname N1-FW1
 interface GigabitEthernet1/1
@@ -44,13 +43,10 @@ route inside 10.1.0.0 255.255.0.0 10.1.255.1
 access-list OUTSIDE-IN extended deny ip any 10.1.99.0 255.255.255.224
 access-list OUTSIDE-IN extended permit ip 10.0.0.0 255.0.0.0 10.1.0.0 255.255.0.0
 access-group OUTSIDE-IN in interface outside
-! JOAO: inspeção de ICMP
-class-map inspection_default
- match default-inspection-traffic
+! JOAO: inspeção de ICMP (a global_policy já existe na ASA 9.6(1) do PT)
 policy-map global_policy
  class inspection_default
   inspect icmp
-service-policy global_policy global
 end
 write memory
 ```
@@ -60,7 +56,6 @@ Verificar: `show interface ip brief`, `show route`, `show access-list OUTSIDE-IN
 ## B2. CENTRAL-FW1, base sem IPsec
 
 ```
-enable
 configure terminal
 hostname CENTRAL-FW1
 same-security-traffic permit inter-interface
@@ -118,13 +113,10 @@ access-group FROM-NODES in interface WAN3
 access-group FROM-NODES in interface WAN4
 access-list FROM-OUTSIDE extended permit tcp any host 10.0.40.10 eq 80
 access-group FROM-OUTSIDE in interface outside
-! JOAO: inspeção de ICMP
-class-map inspection_default
- match default-inspection-traffic
+! JOAO: inspeção de ICMP (a global_policy já existe na ASA 9.6(1) do PT)
 policy-map global_policy
  class inspection_default
   inspect icmp
-service-policy global_policy global
 end
 write memory
 ```
