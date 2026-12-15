@@ -28,3 +28,4 @@
 | P-19 | | N1-FW1 (colado pelo João): bloco B1 completo | Todas as linhas aceites, sem erro. `write memory` [OK], 1432 bytes. Gi1/1 ficou down ao fazer `no shutdown` (ponta da CENTRAL-FW1 ainda desligada) | Passou (configuração aceite) | 15/12/2026 20:04 |
 | P-20 | | N1-SW1: `ping 10.1.255.2` e `show ip route` | Ping 4/5 (80%). Rota `S* 0.0.0.0/0 via 10.1.255.2` instalada. Gi1/2 da N1-FW1 up/up (lido por MCP) | Passou | 15/12/2026 20:04 |
 | P-21 | | N1-FW1: Gi1/1 (172.16.1.2) para a central | Down, link cross para CENTRAL-FW1 Gi1/1 que está administratively down | Por testar depois do bloco B2 | 15/12/2026 20:04 |
+| P-22 | | CENTRAL-FW1 (colado pelo João): bloco B2 completo | Todas as linhas rejeitadas com "% Invalid input" no prompt `ciscoasa>`. Nada aplicado | Falhou. Causa: a CLI estava em modo utilizador (`>`), faltou `enable` (Enter na password). Correção: repetir o B2 depois de `enable` | 15/12/2026 20:05 |

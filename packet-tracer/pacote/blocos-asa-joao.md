@@ -18,7 +18,7 @@ show interface ip brief
 show running-config policy-map
 ```
 
-Serve para confirmar as portas reais (Gi1/1 a Gi1/8) e se já existe `global_policy`. A CLI já abre em modo privilegiado (`ciscoasa#`): o `enable` dá erro e não é preciso. `show running-config service-policy` também não existe nesta versão.
+Serve para confirmar as portas reais (Gi1/1 a Gi1/8) e se já existe `global_policy`. Na N1-FW1 a CLI abriu em modo privilegiado (`ciscoasa#`) e o `enable` deu erro. Na CENTRAL-FW1 abriu em modo utilizador (`ciscoasa>`): é preciso `enable`, com Enter na password. Olhar para o prompt antes de colar. `show running-config service-policy` também não existe nesta versão.
 
 Resultado em N1-FW1 (15/12/2026): ASA 9.6(1), portas Gi1/1 a Gi1/8 e Management1/1 confirmadas, `global_policy` existe com `inspect dns`, `ftp` e `tftp`, sem `inspect icmp`.
 
