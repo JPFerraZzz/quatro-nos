@@ -21,7 +21,7 @@ A PEN foi confirmada pelo professor como um dispositivo USB físico. Este índic
 | N.º | Documento | Responsável | Prazo | Ficheiro / Pasta | Estado |
 |---|---|---|---|---|---|
 | 7 | Website publicado | Pedro | 12/11/2026 | `docs/` (`index.html`, `equipa.html`, `calendario.html`) | Concluído |
-| 8 | Registo das medições do website | Pedro | 12/11, 17/12 e 06/01 | `relatorios/website-metricas.md` (por criar) | Pendente |
+| 8 | Registo das medições do website | Pedro | 12/11, 17/12 e 06/01 | `relatorios/website-metricas.md` | Em curso |
 
 ## Análise e desenho
 | N.º | Documento | Responsável | Prazo | Ficheiro / Pasta | Estado |
