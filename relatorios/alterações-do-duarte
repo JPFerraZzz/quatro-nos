@@ -1,0 +1,22 @@
+```markdown
+# Notas de revisão do pacote v1 — Duarte Sousa
+
+**Data:** 15/12/2026
+**Autor:** Duarte Sousa (Analista e Arquiteto)
+**Referência:** `packet-tracer/pacote/` (v1.0)
+
+## 1. Coerência geral validada
+
+- **Endereçamento e máscaras:** Todos os ficheiros `.txt` (`CENTRAL-FW1`, `CENTRAL-SW1`, `INET-RTR`, `N1-FW1`, `N1-SW1`, `N1-SW2`) estão alinhados com o plano de endereçamento v2 (`10.0.0.0/16` no central, `10.N.0.0/16` nos nós, `172.16.N.0/30` nas ligações WAN e `203.0.113.0/30` no exterior).
+- **Trunk nos nós:** `N1-SW2.txt` inclui `vlan 20` (`WIFI`) e `switchport trunk allowed vlan 10,20,99` na porta `Gi0/1`, em consonância com `N1-SW1.txt`.
+- **Segurança nas ASA (`[À MÃO]`):** As interfaces `WAN1`..`WAN4` na `CENTRAL-FW1` usam `security-level 10` com `same-security-traffic permit inter-interface`, bloqueiam o acesso às VLANs de gestão (`10.x.99.0/27`) e configuram túneis IKEv1/IPsec para `10.N.0.0/16`.
+
+## 2. Pontos de atenção para o João durante a execução no Packet Tracer
+
+1. **Encapsulamento Trunk no Catalyst 3650 (`N1-SW1`..`N4-SW1`):** Se o comando `switchport mode trunk` na `Gi1/0/2` devolver erro de encapsulamento automático, executar antes `switchport trunk encapsulation dot1q`.
+2. **ACL `DMZ-IN` (`CENTRAL-SW1`):** Validar que `CENTRAL-SRV-EXTRA` (`10.0.40.10`) consegue responder a pedidos HTTP (`port 80`) vindos dos nós, mas falha ao iniciar `ping` ou ligações para `10.0.30.10`.
+3. **Substituição local de segredos:** Os marcadores `<CHAVE-IPSEC-N1>`..`<CHAVE-IPSEC-N4>`, `<CHAVE-RADIUS>`, `<PASSWORD-ADMIN>` e `<PSK-WIFI>` devem ser substituídos apenas localmente no Packet Tracer e **nunca** comitados no GitHub.
+4. **Replicação para nós 2, 3 e 4:** Ao adaptar `N1-FW1.txt`, `N1-SW1.txt` e `N1-SW2.txt` para `N2`, `N3` e `N4`, garantir que a ACL `BLOQUEIA-GESTAO` nos switches L3 bloqueia `10.<N>.99.0 0.0.0.31` e que os pools DHCP no servidor central apontam para o respetivo gateway `10.<N>.10.1` / `10.<N>.20.1`.
+```[cite: 424, 425, 426, 427, 428, 429, 430, 431, 432]
+
+---
