@@ -200,6 +200,50 @@ th { background: var(--navy); color: #fff; }
 tr:last-child td { border-bottom: 0; }
 td.date { white-space: nowrap; font-weight: 700; color: var(--navy); }
 
+.status {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.status-done {
+  background: var(--teal);
+  color: var(--navy);
+}
+.status-active {
+  background: var(--amber);
+  color: var(--navy);
+}
+.status-pending {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.status {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.status-done {
+  background: var(--teal);
+  color: var(--navy);
+}
+.status-active {
+  background: var(--amber);
+  color: var(--navy);
+}
+.status-pending {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
 .note {
   background: #fff7e6;
   border-left: 5px solid var(--amber);
