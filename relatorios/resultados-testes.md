@@ -7,3 +7,19 @@
 
 | ID | TA-xx | Comando | Saída resumida | Passou ou falhou | Data e hora reais |
 |---|---|---|---|---|---|
+| P-01 | | INET-RTR: `show ip interface brief` | Gi0/1 198.51.100.1 up/up. Gi0/0 203.0.113.1 down/down (ainda sem cabo para a CENTRAL-FW1, esperado) | Passou (Gi0/1). Gi0/0 por testar | 15/12/2026 18:45 |
+| P-02 | | INET-RTR: `ping 198.51.100.10` | 4/5 (80%), 1.º pacote perdido no ARP | Passou | 15/12/2026 18:45 |
+| P-03 | | INET-RTR: `ping 198.51.100.20` | 4/5 (80%), 1.º pacote perdido no ARP | Passou | 15/12/2026 18:45 |
+| P-04 | | INET-PC1: `ping 198.51.100.10` | 4/4, 0% perda, TTL=128 | Passou | 15/12/2026 18:45 |
+| P-05 | | CENTRAL-SW1: `show vlan brief` | VLAN 30 (Gi1/0/2-5), VLAN 40 (Gi1/0/6), VLAN 99 sem portas | Passou | 15/12/2026 18:47 |
+| P-06 | | CENTRAL-SW1: `show ip interface brief` (SVIs) | Vlan30 10.0.30.1 up/up, Vlan40 10.0.40.1 up/up, Vlan99 10.0.99.1 up/down (sem portas na VLAN 99, esperado) | Passou (Vlan30 e Vlan40). Vlan99 por testar | 15/12/2026 18:47 |
+| P-07 | | CENTRAL-SW1: `ping` a 10.0.30.10, .11, .12, .13 e 10.0.40.10 | 4/5 (80%) em cada, 1.º pacote perdido no ARP | Passou | 15/12/2026 18:47 |
+| P-08 | | CENTRAL-SRV-DHCP: `nslookup intranet.empresa.lan` | Servidor 10.0.30.10, resposta 10.0.30.13 | Passou | 15/12/2026 18:47 |
+| P-09 | | CENTRAL-SRV-DHCP: `nslookup extranet.empresa.lan` | Servidor 10.0.30.10, resposta 10.0.40.10 | Passou | 15/12/2026 18:47 |
+| P-10 | | CENTRAL-SRV-DHCP: `ping 10.0.40.10` | 4/4, 0% perda, TTL=127 (encaminhado entre VLAN 30 e 40) | Passou | 15/12/2026 18:47 |
+| P-11 | | CENTRAL-SRV-DHCP: browser `http://10.0.30.13` | Página "Intranet" | Passou | 15/12/2026 18:47 |
+| P-12 | | N1-SW1: configuração do pacote com `switchport mode trunk` na Gi1/0/2, sem `encapsulation dot1q` | 48/48 comandos aceites, sem erro | Passou. O risco do trunk no 3650 não se confirmou no PT 9.0.0 | 15/12/2026 18:48 |
+| P-13 | | N1-SW1: `show interfaces trunk` e N1-SW2: `show interfaces trunk` | Gi1/0/2 e Gi0/1 em trunking, 802.1q, VLANs 10,20,99 ativas | Passou | 15/12/2026 18:48 |
+| P-14 | | N1-SW1: `show ip interface brief` | Vlan10, Vlan20, Vlan99 up/up. Gi1/0/1 (10.1.255.1) down/down (N1-FW1 ainda sem configuração) | Passou (SVIs). Gi1/0/1 por testar | 15/12/2026 18:48 |
+| P-15 | | N1-SW1: `show ip route` | Só rotas ligadas das VLANs 10, 20 e 99. A rota 0.0.0.0/0 via 10.1.255.2 não está instalada porque o next-hop está down. Causa: N1-FW1 por configurar | Por testar depois do bloco B1 | 15/12/2026 18:48 |
+| P-16 | | N1-SW2: `show ip interface brief \| include Vlan99` | Vlan99 10.1.99.2 up/up | Passou | 15/12/2026 18:48 |
