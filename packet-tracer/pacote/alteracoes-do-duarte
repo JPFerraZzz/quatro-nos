@@ -1,22 +1,19 @@
-```markdown
-# Notas de revisão do pacote v1 — Duarte Sousa
+# Notas de revisão do pacote v1: Duarte Sousa
 
 **Data:** 15/12/2026
 **Autor:** Duarte Sousa (Analista e Arquiteto)
-**Referência:** `packet-tracer/pacote/` (v1.0)
+**Referência:** packet-tracer/pacote/ (v1.0)
 
-## 1. Coerência geral validada
+## 1. Correções aplicadas ao pacote v1
 
-- **Endereçamento e máscaras:** Todos os ficheiros `.txt` (`CENTRAL-FW1`, `CENTRAL-SW1`, `INET-RTR`, `N1-FW1`, `N1-SW1`, `N1-SW2`) estão alinhados com o plano de endereçamento v2 (`10.0.0.0/16` no central, `10.N.0.0/16` nos nós, `172.16.N.0/30` nas ligações WAN e `203.0.113.0/30` no exterior).
-- **Trunk nos nós:** `N1-SW2.txt` inclui `vlan 20` (`WIFI`) e `switchport trunk allowed vlan 10,20,99` na porta `Gi0/1`, em consonância com `N1-SW1.txt`.
-- **Segurança nas ASA (`[À MÃO]`):** As interfaces `WAN1`..`WAN4` na `CENTRAL-FW1` usam `security-level 10` com `same-security-traffic permit inter-interface`, bloqueiam o acesso às VLANs de gestão (`10.x.99.0/27`) e configuram túneis IKEv1/IPsec para `10.N.0.0/16`.
+- Inspeção ICMP nas ASA (CENTRAL-FW1.txt e N1-FW1.txt): acrescentado inspect icmp na policy-map global_policy para permitir retorno de tráfego ICMP através das firewalls.
+- Filtro de entrada no túnel (N1-FW1.txt): acrescentada a ACL FROM-TUNNEL na interface outside com no sysopt connection permit-vpn para bloquear acesso vindo do túnel à VLAN de gestão 10.1.99.0/27.
+- Encapsulamento Trunk (N1-SW1.txt): acrescentado switchport trunk encapsulation dot1q antes de switchport mode trunk na porta Gi1/0/2 do Catalyst 3650.
+- Marcadores de segredos: substituídos os marcadores por identificadores de laboratório (KEY_IPSEC_N1_LAB a KEY_IPSEC_N4_LAB), a trocar localmente no Packet Tracer sem publicar chaves reais no GitHub.
 
-## 2. Pontos de atenção para o João durante a execução no Packet Tracer
+## 2. Notas técnicas para o João (suporte aos testes TA-01 a TA-11)
 
-1. **Encapsulamento Trunk no Catalyst 3650 (`N1-SW1`..`N4-SW1`):** Se o comando `switchport mode trunk` na `Gi1/0/2` devolver erro de encapsulamento automático, executar antes `switchport trunk encapsulation dot1q`.
-2. **ACL `DMZ-IN` (`CENTRAL-SW1`):** Validar que `CENTRAL-SRV-EXTRA` (`10.0.40.10`) consegue responder a pedidos HTTP (`port 80`) vindos dos nós, mas falha ao iniciar `ping` ou ligações para `10.0.30.10`.
-3. **Substituição local de segredos:** Os marcadores `<CHAVE-IPSEC-N1>`..`<CHAVE-IPSEC-N4>`, `<CHAVE-RADIUS>`, `<PASSWORD-ADMIN>` e `<PSK-WIFI>` devem ser substituídos apenas localmente no Packet Tracer e **nunca** comitados no GitHub.
-4. **Replicação para nós 2, 3 e 4:** Ao adaptar `N1-FW1.txt`, `N1-SW1.txt` e `N1-SW2.txt` para `N2`, `N3` e `N4`, garantir que a ACL `BLOQUEIA-GESTAO` nos switches L3 bloqueia `10.<N>.99.0 0.0.0.31` e que os pools DHCP no servidor central apontam para o respetivo gateway `10.<N>.10.1` / `10.<N>.20.1`.
-```[cite: 424, 425, 426, 427, 428, 429, 430, 431, 432]
-
----
+1. Ausência de NAT em N1-FW1.txt: intencional. Todo o NAT (PAT de saída OBJ-PRIVADA e NAT estático da Extranet OBJ-EXTRANET) está centralizado em CENTRAL-FW1.txt.
+2. Configurações gráficas (GUI) fora dos .txt: os SSIDs EMPRESA-N1 a EMPRESA-N4 com WPA2-PSK nos APs (TA-04), os oito pools DHCP (TA-03, TA-04) e os registos DNS (TA-08, TA-09) são configurados diretamente na GUI do Packet Tracer.
+3. AAA e RADIUS (TA-09): os switches L3 ainda não têm o bloco aaa new-model nos .txt base para não bloquear o acesso antes de validar a conectividade IP; aplicar apenas na fase final com username admin privilege 15 secret PASSWORD_LAB e radius-server host 10.0.30.12 key KEY_RADIUS_LAB.
+4. Replicação para nós 2, 3 e 4: ao adaptar N1-FW1.txt, N1-SW1.txt e N1-SW2.txt, ajustar o número do nó, o IP da interface WAN e a sub-rede de gestão 10.<N>.99.0/27 nas ACLs BLOQUEIA-GESTAO e FROM-TUNNEL.
