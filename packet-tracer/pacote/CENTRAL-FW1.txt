@@ -58,6 +58,9 @@ access-group FROM-NODES in interface WAN4
 access-list FROM-OUTSIDE extended permit tcp any host 10.0.40.10 eq 80
 access-group FROM-OUTSIDE in interface outside
 no sysopt connection permit-vpn
+policy-map global_policy
+ class inspection_default
+  inspect icmp
 crypto ikev1 policy 10
  authentication pre-share
  encryption aes
@@ -73,7 +76,7 @@ crypto map CMAP-W1 interface WAN1
 crypto ikev1 enable WAN1
 tunnel-group 172.16.1.2 type ipsec-l2l
 tunnel-group 172.16.1.2 ipsec-attributes
- ikev1 pre-shared-key <CHAVE-IPSEC-N1>
+ ikev1 pre-shared-key KEY_IPSEC_N1_LAB
 access-list VPN-N2 extended permit ip any 10.2.0.0 255.255.0.0
 crypto map CMAP-W2 10 match address VPN-N2
 crypto map CMAP-W2 10 set peer 172.16.2.2
@@ -82,7 +85,7 @@ crypto map CMAP-W2 interface WAN2
 crypto ikev1 enable WAN2
 tunnel-group 172.16.2.2 type ipsec-l2l
 tunnel-group 172.16.2.2 ipsec-attributes
- ikev1 pre-shared-key <CHAVE-IPSEC-N2>
+ ikev1 pre-shared-key KEY_IPSEC_N2_LAB
 access-list VPN-N3 extended permit ip any 10.3.0.0 255.255.0.0
 crypto map CMAP-W3 10 match address VPN-N3
 crypto map CMAP-W3 10 set peer 172.16.3.2
@@ -91,7 +94,7 @@ crypto map CMAP-W3 interface WAN3
 crypto ikev1 enable WAN3
 tunnel-group 172.16.3.2 type ipsec-l2l
 tunnel-group 172.16.3.2 ipsec-attributes
- ikev1 pre-shared-key <CHAVE-IPSEC-N3>
+ ikev1 pre-shared-key KEY_IPSEC_N3_LAB
 access-list VPN-N4 extended permit ip any 10.4.0.0 255.255.0.0
 crypto map CMAP-W4 10 match address VPN-N4
 crypto map CMAP-W4 10 set peer 172.16.4.2
@@ -100,6 +103,6 @@ crypto map CMAP-W4 interface WAN4
 crypto ikev1 enable WAN4
 tunnel-group 172.16.4.2 type ipsec-l2l
 tunnel-group 172.16.4.2 ipsec-attributes
- ikev1 pre-shared-key <CHAVE-IPSEC-N4>
+ ikev1 pre-shared-key KEY_IPSEC_N4_LAB
 end
 write memory
