@@ -51,7 +51,7 @@ Horas declaradas por cada pessoa, sem ajuste para chegar a um total. O acumulado
 
 | Pessoa | Até 12/11 (Relatório I) | Novas (13/11 a 17/12) | Acumulado |
 |---|---|---|---|
-| Guilherme Cruz | 6,5h | por confirmar | 6,5h mais as novas, por confirmar |
+| Guilherme Cruz | 6,5h | 3,5h, estimativa do próprio, sem horas de início e fim (17/12: sessão presencial, 2h; Relatório de Performance II e mensagens com o João, 1,5h) | 10,0h |
 | Duarte Sousa | 7h | 3,5h (15/12: 15:30 às 18:30, 3h; 17/12: 13:29 às 13:55, 26 min, registado como 0,5h), segundo `relatorios/horas-duarte.md`. 17/12: registo do Duarte possivelmente incompleto (não inclui a sessão presencial das 10h às 12h nem os commits das 14:18 a 14:28), a confirmar com ele | 10,5h |
 | João Ferraz | 9h | 11,0h, 17/12 provisório (14/12: 55 min; 15/12: 319 min; 17/12: 74 min até às 14:30 e depois a partir das 16:59, hora de fim por confirmar, estimativa 20:00) | 20,0h, 17/12 provisório |
 | Pedro Lopes | 12,0h | 4,5h (113 min a 15/12 e 158 min a 17/12, 271 min no total; 2,0h mais 2,5h arredondados por dia) | 16,5h |
