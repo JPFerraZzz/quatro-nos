@@ -3,7 +3,7 @@
 **Responsável:** João Ferraz (Técnico)
 **Ficheiro de rede:** `packet-tracer/rede-v1.pkt`
 **Regra:** só entram testes realmente executados. Nada previsto. Os falhanços ficam registados com a causa e a correção.
-**IDs:** provisórios (P-xx). A coluna TA-xx fica por preencher até existir o plano de testes de aceitação corrigido.
+**IDs:** P-xx por execução. A correspondência com TA-xx (plano de testes v2.1) e CS-xx está no resumo no fim.
 
 | ID | TA-xx | Comando | Saída resumida | Passou ou falhou | Data e hora reais |
 |---|---|---|---|---|---|
@@ -32,3 +32,37 @@
 | P-23 | | CENTRAL-FW1 (colado pelo João): bloco B2 repetido depois de `enable` | Aceite, exceto 2 linhas com "% Invalid input": `same-security-traffic permit inter-interface` e `nat (inside,outside) static interface service tcp 80 80`. `write memory` [OK], 2310 bytes. Gi1/1, Gi1/5 e Gi1/6 up/up (lido por MCP) | Passou em parte. Falharam 2 linhas. Causa: sintaxe não aceite pela ASA 9.6(1) do PT. Correção: por decidir (ver P-25) | 15/12/2026 20:07 |
 | P-24 | | N1-SW1: `ping` a 172.16.1.1, 10.0.30.10, 10.0.30.11, 10.0.30.13 | 0/5 em todos. Simulation mode (N1-PRN1 a CENTRAL-SRV-DNS): a N1-FW1 descarta o ICMP porque o next-hop 10.0.30.10 não está na tabela ARP, ou seja, trata o destino como rede ligada em Gi1/2. `pt_read_routes` mostra nas duas ASA rotas ligadas extra (10.0.0.0/30, 172.16.0.0/30) além das corretas | Falhou. Causa provável (por confirmar com `show route` na N1-FW1): rota ligada por classe criada pelo PT a esconder a rota predefinida. Correção proposta: rotas /16 explícitas na N1-FW1 | 15/12/2026 20:07 |
 | P-25 | | Opções para as 2 linhas rejeitadas do B2 | Sem teste ainda. `same-security-traffic` só afeta tráfego nó a nó (WAN para WAN). NAT estático afeta só a extranet (RF7) | Por testar | 15/12/2026 20:07 |
+| P-26 | TA-03 | N1-PC1: DHCP (`ipconfig /all`), espera de 45 s | Sem lease: IP, gateway, DNS e servidor DHCP a 0.0.0.0 | Falhou. Causa provável: o caminho do nó 1 ao central continua sem funcionar (P-24, P-27) | 17/12/2026 13:21 a 13:26 |
+| P-27 |  | N1-SW1: `ping 10.0.30.10`, `.11`, `.13` | 0/5 nos três | Falhou. Igual a P-24 | 17/12/2026 13:21 a 13:26 |
+| P-28 | TA-08, TA-09 | CENTRAL-SRV-DHCP: `nslookup` e `ping intranet.empresa.lan`, browser `http://intranet.empresa.lan` | DNS responde 10.0.30.13, ping 4/4, página "Intranet". Feito no central, não a partir do nó 1 | Passou | 17/12/2026 13:21 a 13:26 |
+| P-29 | CS-03 | CENTRAL-SRV-DNS desligado. CENTRAL-SRV-DC: `nslookup`, `ping` e browser por nome; `ping` e browser por 10.0.30.13 | Por nome: `DNS request timed out`, ping não termina em 60 s, browser sem resposta em 30 s. Por IP: ping 4/4, página "Intranet" | Passou (comportamento esperado) | 17/12/2026 13:21 a 13:26 |
+| P-30 | CS-03 | CENTRAL-SRV-DNS religado. CENTRAL-SRV-INTRA: `nslookup intranet.empresa.lan` | Resposta 10.0.30.13 | Passou (recuperação) | 17/12/2026 13:21 a 13:26 |
+| P-31 | CS-04, TA-08 | CENTRAL-SRV-EXTRA (DMZ): `ping 10.0.30.10` | 3/4 respostas (1.º perdido), TTL=127. A DMZ chega ao servidor DNS | Falhou. Causa: a ACL DMZ-IN existe na CENTRAL-SW1 mas não está aplicada (P-33) | 17/12/2026 13:21 a 13:26 |
+| P-32 | CS-04 | CENTRAL-SRV-EXTRA: `ping 10.0.99.1` | 0/4. Não prova isolamento: a Vlan99 está up/down (sem portas) | Inconclusivo | 17/12/2026 13:21 a 13:26 |
+| P-33 | CS-04 | CENTRAL-SW1: `show ip interface Vlan40` | `Inbound access list is not set`. O pacote (CENTRAL-SW1.txt) prevê `ip access-group DMZ-IN in` | Falhou. Correção proposta: aplicar a linha na Vlan40 e repetir CS-04 | 17/12/2026 13:21 a 13:26 |
+| P-34 | CS-04 (execução 2) | CENTRAL-SW1: `ip access-group DMZ-IN in` na Vlan40. CENTRAL-SRV-EXTRA: `ping 10.0.30.10` e `ping 10.0.99.1`. Controlo: CENTRAL-SRV-DHCP, `ping` e browser para 10.0.40.10 | Mesma sessão. `Destination host unreachable`, 0/4 em ambos, 8 correspondências no `deny`. Controlo: ping 4/4 e página "Extranet". `show ip interface Vlan40` continua a dizer `Inbound access list is not set` | Passou (só na sessão) | 17/12/2026 13:44 a 13:45 |
+| P-35 | CS-04 (execução 3) | `write memory`, gravar e reabrir `rede-v1.pkt`. CENTRAL-SRV-EXTRA: `ping 10.0.30.10` | 3/4 respostas (1.º perdido). `deny` sem correspondências. A DMZ chega a 10.0.30.10 | Falhou. Causa provável, não confirmada: o PT 9.0.0 não persiste o access-group nesta SVI | 17/12/2026 13:44 a 13:45 |
+
+## Limitação do simulador
+
+O MCP do Packet Tracer não dá consola da ASA 5506-X (P-18). Nesta ronda não se fez nada à mão nas ASA, por isso os testes que dependem delas ou do IPsec não foram executados.
+
+## Resumo por teste (17/12/2026)
+
+| ID | Resultado | Referência | Notas |
+|---|---|---|---|
+| TA-01 | não executado (ASA e IPsec sem consola no MCP) | | |
+| TA-02 | não executado (ASA e IPsec sem consola no MCP) | | Os nós 2 a 4 também não estão construídos |
+| TA-03 | falhou | P-26 | Só o nó 1 foi testado. Nós 2 a 4 não construídos |
+| TA-04 | não executado | | WPA2 por configurar (não é possível pelo MCP) e DHCP central sem caminho (P-27) |
+| TA-05 | não executado | | Fora do âmbito desta ronda. N1-PC1 ficou sem IP (P-26) |
+| TA-06 | não executado (ASA e IPsec sem consola no MCP) | | |
+| TA-07 | não executado | | Teste documental, fora do âmbito desta ronda |
+| TA-08 | falhou | P-28, P-31, P-35 | A DMZ chega à rede interna. Intranet passa dentro do central. Extranet por NAT estático não testada (P-23) |
+| TA-09 | não executado | P-28 | Só a resolução DNS no central passou. Autenticação por testar; a partir do N1-PC1 não há IP |
+| TA-10 | não executado | | Fora do âmbito desta ronda; inclui as tabelas das ASA |
+| TA-11 | não executado | | Fora do âmbito desta ronda |
+| CS-01 | não executado (ASA e IPsec sem consola no MCP) | | |
+| CS-02 | não executado (ASA e IPsec sem consola no MCP) | | |
+| CS-03 | passou | P-29, P-30 | Executado com clientes do central, não do nó 1 |
+| CS-04 | falhou | P-31 a P-35 | Execução 1: falhou, ACL não aplicada. Execução 2 (mesma sessão): passou. Execução 3 (depois de gravar e reabrir): falhou. Causa provável, não confirmada: o PT 9.0.0 não persiste o access-group nesta SVI |
