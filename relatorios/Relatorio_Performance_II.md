@@ -19,7 +19,7 @@ De 12/11/2026 a 17/12/2026, que corresponde à 2ª milestone.
   - Relatório de Especificação de Requisitos, versão 2.0.
   - Plano de Testes de Aceitação, versão 2.1.
   - Guião de sobrevivência (Testes de Sobrevivência I).
-- **Packet Tracer:** resultados parciais a publicar hoje pelo João, dos testes que não dependem das ASA (P-01 a P-17: Internet simulada, servidores, DNS, DHCP, VLANs e trunk). O que depende da ASA e do IPsec fica não executado, por limitação do simulador (a ASA não tem consola no MCP). O guião de sobrevivência está por executar.
+- **Packet Tracer:** foram executados testes de conectividade, DNS, DHCP central e DMZ, com duas falhas: o DHCP do nó 1, por falta de ASA, e a DMZ, por uma ACL não aplicada, entretanto corrigida. O que depende da ASA e do IPsec fica não executado, por limitação do simulador (a ASA não tem consola no MCP). O guião de sobrevivência está por executar.
 
 ## 3. Desvios
 
