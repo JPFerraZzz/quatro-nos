@@ -19,7 +19,7 @@ De 12/11/2026 a 17/12/2026, que corresponde à 2ª milestone.
   - Relatório de Especificação de Requisitos, versão 2.0.
   - Plano de Testes de Aceitação, versão 2.1.
   - Guião de sobrevivência (Testes de Sobrevivência I).
-- **Packet Tracer:** foram executados testes de conectividade, DNS, DHCP central e DMZ, com duas falhas: o DHCP do nó 1, por falta de ASA, e a DMZ, por uma ACL não aplicada, entretanto corrigida. O que depende da ASA e do IPsec fica não executado, por limitação do simulador (a ASA não tem consola no MCP). O guião de sobrevivência está por executar.
+- **Packet Tracer:** foram executados testes de conectividade, DNS, DHCP central e DMZ, com duas falhas: o DHCP do nó 1, por falta de ASA, e a DMZ (CS-04), em que a ACL DMZ-IN bloqueia o tráfego da DMZ com a sessão aberta, mas depois de gravar e reabrir o ficheiro a DMZ volta a chegar ao servidor DNS. Causa provável, não confirmada: o Packet Tracer 9.0.0 não guarda o access-group nesta interface. Resultado final: falhou, não corrigido. O que depende da ASA e do IPsec fica não executado, por limitação do simulador (a ASA não tem consola no MCP). O guião de sobrevivência está por executar.
 
 ## 3. Desvios
 
