@@ -26,23 +26,24 @@ A PEN foi confirmada pelo professor como um dispositivo USB físico. Este índic
 ## Análise e desenho
 | N.º | Documento | Responsável | Prazo | Ficheiro / Pasta | Estado |
 |---|---|---|---|---|---|
-| 9 | Relatório de especificação de requisitos | Duarte | 17/12/2026 | `relatorios/requisitos-v2.md` (`requisitos.md` v1.0 ainda no repo) | Em revisão |
+| 9 | Relatório de especificação de requisitos | Duarte | 17/12/2026 | `relatorios/requisitos-v2.md` (v2.0) | Concluído |
 | 10 | Plano de endereçamento e VLANs | Duarte | 17/12/2026 (proposto) | `relatorios/enderecamento-v1.md`, `relatorios/enderecamento-v2.md` | Em curso |
 | 11 | Desenho da topologia | Duarte | 17/12/2026 (proposto) | por confirmar (em `relatorios/`) | Pendente |
-| 12 | Levantamento de modelos e preços (5 a 8 equipamentos) | Diogo | 17/12/2026 | por confirmar (em `relatorios/`) | Pendente |
+| 12 | Levantamento de modelos e preços (5 a 8 equipamentos) | Diogo | 17/12/2026 | Integrado em `relatorios/requisitos-v2.md` (secção 6) | Concluído (integrado) |
 
 ## Implementação
 | N.º | Documento | Responsável | Prazo | Ficheiro / Pasta | Estado |
 |---|---|---|---|---|---|
-| 13 | Ficheiros .pkt e configurações | João | contínuo | `packet-tracer/` | Em curso |
+| 13 | Ficheiros .pkt e configurações | João | contínuo | `packet-tracer/` (inclui `rede-v1.pkt`) | Em curso |
 
 ## Testes
 | N.º | Documento | Responsável | Prazo | Ficheiro / Pasta | Estado |
 |---|---|---|---|---|---|
-| 14 | Plano de testes de aceitação | Duarte | 17/12/2026 | `relatorios/plano-testes-aceitacao.md` (v2.1) | Em revisão |
-| 15 | Relatório de testes de aceitação | Duarte | 17/12/2026 | por confirmar (em `relatorios/`) | Pendente |
-| 16 | Testes de sobrevivência I | João | 17/12/2026 | `relatorios/testes-sobrevivencia-1.md` | Em curso |
+| 14 | Plano de testes de aceitação | Duarte | 17/12/2026 | Substituído por `relatorios/relatorio-testes-aceitacao.md` (v3.2) | Concluído (substituído) |
+| 15 | Relatório de testes de aceitação | Duarte / João | 17/12/2026 | `relatorios/relatorio-testes-aceitacao.md` (v3.2) | Concluído |
+| 16 | Testes de sobrevivência I | Duarte / João | 17/12/2026 | `relatorios/testes-sobrevivencia-1.md` (v2.2) | Concluído (execução parcial) |
 | 17 | Testes de sobrevivência finais | João | 06/01/2027 | por confirmar (em `relatorios/`) | Pendente |
+| 26 | Registo de resultados de testes (Packet Tracer) | João | 17/12/2026 | `relatorios/resultados-testes.md` | Concluído (2ª milestone) |
 
 ## Documentação e fecho
 | N.º | Documento | Responsável | Prazo | Ficheiro / Pasta | Estado |
@@ -54,7 +55,8 @@ A PEN foi confirmada pelo professor como um dispositivo USB físico. Este índic
 | 22 | PEN (este índice e gravação física da unidade USB) | Pedro | 06/01/2027 | `relatorios/PEN-indice.md` | Em curso |
 | 23 | Apresentação | Guilherme | 07/01/2027 | por confirmar (em `relatorios/`) | Pendente |
 | 24 | Modelo de documentação standard | Pedro | 17/12/2026 | `relatorios/modelo-documento.md` | Concluído (por confirmar com docente) |
-| 25 | Conformidade da 2ª milestone | Pedro | 17/12/2026 | `relatorios/conformidade-milestone2.md` | Em curso (verificação final pendente) |
+| 25 | Conformidade da 2ª milestone | Pedro | 17/12/2026 | `relatorios/conformidade-milestone2.md` (v1.0) | Concluído (verificação final) |
+| 27 | Glossário de termos (2ª milestone) | Gonçalo | 17/12/2026 | `relatorios/glossario.md` (aguarda texto do autor) | Pendente |
 
 ## Verificação de formato (Pedro, antes de cada entrega)
 - [ ] Formato standard cumprido
