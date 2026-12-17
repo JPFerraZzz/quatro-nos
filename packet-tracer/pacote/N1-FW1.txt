@@ -14,6 +14,13 @@ interface GigabitEthernet1/2
  no shutdown
 route outside 0.0.0.0 0.0.0.0 172.16.1.1
 route inside 10.1.0.0 255.255.0.0 10.1.255.1
+access-list FROM-TUNNEL extended deny ip any 10.1.99.0 255.255.255.224
+access-list FROM-TUNNEL extended permit ip 10.0.0.0 255.0.0.0 any
+access-group FROM-TUNNEL in interface outside
+no sysopt connection permit-vpn
+policy-map global_policy
+ class inspection_default
+  inspect icmp
 crypto ikev1 policy 10
  authentication pre-share
  encryption aes
@@ -29,6 +36,6 @@ crypto map CMAP interface outside
 crypto ikev1 enable outside
 tunnel-group 172.16.1.1 type ipsec-l2l
 tunnel-group 172.16.1.1 ipsec-attributes
- ikev1 pre-shared-key <CHAVE-IPSEC-N1>
+ ikev1 pre-shared-key KEY_IPSEC_N1_LAB
 end
 write memory

@@ -1,59 +1,62 @@
-```markdown
-# Relatório de Especificação de Requisitos
+# Plano de Testes de Aceitação
 
-**Autor:** Duarte Sousa
-**Papel:** Analista e Arquiteto
-**Versão:** 2.0
-**Data:** 15/12/2026
-**Estado:** consolidado para a 2.ª Milestone (17/12/2026); alinhado com o enunciado oficial e com o plano de endereçamento v2.
+* **Autor:** Duarte Sousa (Analista e Arquiteto)
+* **Data:** 2026-12-17
+* **Versão:** 2.1
+* **Estado:** Planeado para a 2.ª milestone; nenhum teste foi ainda executado no Packet Tracer
 
-## Rastreabilidade com o enunciado oficial
+## Histórico de versões
 
-O enunciado (*APRESENTAÇÃO DO PROJETO — Requisitos Funcionais*) define cinco requisitos base, decompostos neste documento em requisitos funcionais (`RF1`–`RF9`) e não funcionais (`RNF1`–`RNF4`):
-- **RF 1 (enunciado)** — Interligação de 4 nós em rede → detalhado em `RF1` e `RNF1`.
-- **RF 2 (enunciado)** — 350 equipamentos geridos por nó → detalhado em `RF2` e `RNF3`.
-- **RF 3 (enunciado)** — Rede cablada e Wi-Fi em cada nó → detalhado em `RF3`.
-- **RF 4 (enunciado)** — Firewall em cada nó ligada à central → detalhado em `RF4` e `RNF1`.
-- **RF 5 (enunciado)** — Nó central com firewall, servidores e saída Internet → detalhado em `RF5`, `RF6`, `RF7` e `RF8`.
+| Versão | Data | Autor | Descrição das alterações |
+| :--- | :--- | :--- | :--- |
+| 1.0 | 2026-12-15 | Duarte Sousa | Versão inicial do plano de testes de aceitação (TA-01 a TA-11). |
+| 2.0 | 2026-12-15 | Duarte Sousa | Alinhamento da numeração de requisitos (RF1 a RF5, RFD-01 a RFD-06, RNF-01 a RNF-04) e estados conforme o pacote Packet Tracer. |
+| 2.1 | 2026-12-17 | Duarte Sousa | Adaptação ao formato padrão (data AAAA-MM-DD, histórico de versões, índice, numeração de secções e referências). |
 
-## Requisitos funcionais
+## Índice
 
-| Código | Descrição | Prioridade | Critério de aceitação |
-|---|---|---|---|
-| RF1 | Interligar os quatro nós ao central, em estrela. | Must | Um host de cada nó faz ping a um host dos outros três nós e a um host central. Em Simulation mode, o PDU passa pela firewall central. O traceroute não é prova de passagem pela ASA. |
-| RF2 | Cada nó suporta 350 equipamentos geridos, com margem de crescimento. | Must | O endereçamento fornece pelo menos 350 endereços úteis por nó e margem mínima de 25%; as contas ficam documentadas e um host representativo recebe endereço DHCP. |
-| RF3 | Cada nó tem redes cablada e Wi-Fi em VLANs separadas. | Must | Um PC cablado e um dispositivo Wi-Fi por nó recebem DHCP da VLAN respetiva e chegam a um servidor central. |
-| RF4 | Cada nó tem uma firewall que o liga ao central. | Must | A firewall tem interfaces inside e outside e o túnel está ativo. Demonstra-se um bloqueio, por exemplo, Wi-Fi para a VLAN de gestão. |
-| RF5 | O central tem firewall, servidores e saída para a Internet. | Must | Os servidores são acessíveis a partir dos quatro nós; um host de cada nó chega ao servidor de Internet simulado e a saída passa pelo central. |
-| RF6 | Estudar a ligação à Internet. | Must | O relatório compara pelo menos duas alternativas de acesso e justifica a escolhida. |
-| RF7 | Intranet e extranet (SharePoint ou Google Drive). | Must (estudo), Should (simulação) | O estudo fica documentado; a intranet é acessível a partir dos nós e a extranet fica numa DMZ, acessível a partir da Internet simulada. |
-| RF8 | Domínio que valida PCs e servidores. | Must | O desenho do domínio fica documentado, servidores e PCs de exemplo resolvem nomes e é demonstrada autenticação no servidor AAA. |
-| RF9 | Testes de exemplo e de aceitação. | Must | Existe pelo menos um teste por requisito Must; cada teste é executado e registado como passou ou falhou. |
+1. Objetivo e critérios de aprovação
+2. Rastreabilidade e estados de execução
+3. Matriz de testes de aceitação (TA-01 a TA-11)
+4. Fecho do relatório de testes após execução
+5. Referências
 
-## Requisitos não funcionais
+## 1. Objetivo e critérios de aprovação
 
-| Código | Descrição | Prioridade | Critério de aceitação |
-|---|---|---|---|
-| RNF1 | Proposta da equipa: proteger o tráfego nó-central com VPN IPsec. | Should | O tráfego nó-central passa pelo túnel e o estado ativo é verificado no equipamento. |
-| RNF2 | Encaminhamento dinâmico e redundância. | Should | As rotas são aprendidas dinamicamente; após falha de uma ligação, o serviço recupera e o comportamento é testado. |
-| RNF3 | Endereçamento sem sobreposições e sumarizável. | Must | Não há sub-redes sobrepostas e cada nó pode ser resumido num prefixo. |
-| RNF4 | Gestão segura dos equipamentos. | Could | Os equipamentos são geridos por SSH a partir da VLAN de gestão. |
+Este documento define os testes de aceitação da rede no Cisco Packet Tracer 9.0.0 face aos requisitos funcionais do enunciado (RF1 a RF5), aos requisitos funcionais derivados (RFD-01 a RFD-06) e aos requisitos não funcionais (RNF-01 a RNF-04).
 
-## Estudo de ligação à Internet (RF6) e serviços partilhados (RF7)
+Um caso de teste só pode ser considerado concluído com sucesso após execução real no Packet Tracer e registo da respetiva evidência (saída de comandos ou capturas de ecrã). Os testes que dependem de configurações ainda não presentes nos ficheiros .txt base do pacote encontram-se assinalados como "Depende de configuração a acrescentar".
 
-- **Ligação à Internet (`RF6`):** Foram comparadas duas opções de acesso no nó central: (1) *acesso empresarial dedicado com IP público estático e largura de banda simétrica*, e (2) *acesso banda larga convencional com IP dinâmico e CGNAT/NAT duplo*. Adotou-se a **opção 1** (representada pelo enlace `203.0.113.0/30`), indispensável para garantir estabilidade nos túneis VPN site-to-site, baixa latência nos serviços centralizados e publicação determinística da Extranet (`203.0.113.2:80` → `10.0.40.10:80`).
-- **Intranet, Extranet e plataformas cloud (`RF7`):** Os recursos internos críticos (`intranet.empresa.lan`, `10.0.30.13`) permanecem na VLAN 30, acessíveis apenas a partir dos nós autenticados via túnel IPsec. A Extranet (`extranet.empresa.lan`, `10.0.40.10`) reside numa DMZ isolada (VLAN 40) para acesso externo controlado. A articulação com **SharePoint ou Google Drive** é suportada através da saída centralizada para a Internet com inspeção na firewall central e autenticação de utilizadores no domínio (`RF8`).
+## 2. Rastreabilidade e estados de execução
 
-## Dúvidas para o professor
+* **Por testar:** caso de teste definido e com base de configuração prevista no pacote, mas ainda sem execução registada.
+* **Por documentar:** caso de teste dependente de conteúdo documental ainda não concluído (caso do TA-07, pendente dos dados do Diogo).
+* **Depende de configuração a acrescentar:** caso de teste que exige comandos ou definições adicionais que ainda não constam na base atual dos ficheiros .txt.
+* **Passou / Falhou:** estados reservados exclusivamente para o registo após execução real na consola ou GUI do Packet Tracer.
 
-- **Confirmado a 12/11/2026:** **PEN** corresponde a uma unidade USB física contendo toda a documentação organizada do projeto.
-- **Por esclarecer com o docente:** significado e entregáveis exatos de **Modelos de BI** (4 pontos na grelha), **interfaces gráficos**, **Easy-to-use** (processo de instalação) e **formato standard** dos relatórios. Não lhes foi atribuído significado por suposição.
+## 3. Matriz de testes de aceitação (TA-01 a TA-11)
 
-## Limites e pressupostos
+| ID | Requisito | Equipamentos envolvidos | Procedimento de teste | Resultado esperado | Estado |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| TA-01 | RF1, RF4, RNF-01 | N1-FW1 a N4-FW1, CENTRAL-FW1 | Gerar tráfego entre um host de cada nó e o servidor central (10.0.30.13); verificar associações IKEv1 e IPsec e contadores nas firewalls. | Associações IKEv1 e IPsec ativas, com contadores de pacotes encapsulados e descapsulados a incrementar. | Por testar |
+| TA-02 | RF1 | N1-PC1, N2-PC1, N3-PC1, N4-PC1, CENTRAL-FW1 | Executar ping entre hosts de nós distintos e enviar PDU em Simulation mode de N1-PC1 para N2-PC1. | Resposta ICMP bem-sucedida; em Simulation mode, o pacote atravessa o nó central. | Por testar |
+| TA-03 | RF2, RF3 | N1-PC1 a N4-PC1, CENTRAL-SRV-DHCP | Nos PCs cablados dos 4 nós, executar ipconfig /renew e ipconfig. | Atribuição automática de IP no intervalo 10.N.10.11 a 10.N.10.254, máscara /24, gateway 10.N.10.1 e DNS 10.0.30.10. | Por testar |
+| TA-04 | RF2, RF3 | N1-TAB1 a N4-TAB1, N1-AP1 a N4-AP1, CENTRAL-SRV-DHCP | Associar cada tablet ao SSID EMPRESA-N<n> (WPA2-PSK) e renovar DHCP. | Atribuição automática de IP no intervalo 10.N.20.11 a 10.N.20.254, máscara /24, gateway 10.N.20.1 e DNS 10.0.30.10. | Depende de configuração a acrescentar |
+| TA-05 | RFD-01 | N1-PC1, N1-TAB1, N1-SW1, N2-SW1 | Executar ping para endereços de gestão local (10.1.99.1) e remota (10.2.99.1) a partir de hosts de utilizador. | Tráfego bloqueado sem resposta para as VLANs de gestão. | Por testar |
+| TA-06 | RF5, RFD-02 | N1-PC1 a N4-PC1, CENTRAL-FW1, INET-SRV | Executar ping para 198.51.100.10 e aceder por HTTP a partir de hosts dos nós; verificar traduções na firewall central. | Acesso à Internet simulada funcional com tradução PAT para o endereço exterior 203.0.113.2. | Por testar |
+| TA-07 | RFD-03 | Documentação (relatorios/requisitos.md) | Rever a secção de estudo de ligação à Internet no relatório de requisitos com os dados dos operadores (MEO, Vodafone, NOS). | Comparação das três opções (com preços e SLA numérico sob consulta) e justificação da escolha registadas. | Por documentar |
+| TA-08 | RFD-04 | N1-PC1, INET-PC1, CENTRAL-SRV-INTRA, CENTRAL-SRV-EXTRA | Aceder à Intranet internamente, à Extranet a partir do exterior e testar bloqueio de origem na DMZ para a rede interna. | Intranet acessível internamente, Extranet acessível via NAT estático e DMZ impedida de iniciar ligação para a rede interna. | Por testar |
+| TA-09 | RFD-05 | N1-PC1, CENTRAL-SRV-DNS, CENTRAL-SRV-DC, N1-SW1 | Testar resolução de nomes internos (nslookup / ping) e autenticação centralizada com contingência local. | Resolução DNS correta e autenticação funcional conforme configuração aplicada. | Depende de configuração a acrescentar |
+| TA-10 | RNF-03 | CENTRAL-FW1, CENTRAL-SW1, N1-FW1, N1-SW1 | Consultar tabelas de encaminhamento nos switches L3 e firewalls. | Prefixos sem sobreposição e blocos sumarizáveis por nó (10.N.0.0/16) e no central (10.0.0.0/16). | Por testar |
+| TA-11 | RNF-02, RNF-04 | Topologia / Equipamentos de rede | Verificar encaminhamento dinâmico/redundância e acesso de gestão remota (SSH) conforme escopo aprovado. | Comportamento registado de acordo com o âmbito definido para a entrega. | Depende de configuração a acrescentar |
 
-- “Must”, “Should” e “Could” são as prioridades registadas para este trabalho; confirmar se correspondem à nomenclatura formal do enunciado.
-- O Packet Tracer representa os servidores de domínio e autenticação com serviços simulados. Não equivale a uma instalação real de Active Directory.
-- Os testes e critérios descritos são planeados; só devem ser marcados como concluídos depois de executados e registados.
-```[cite: 407, 408, 417, 421, 424, 431, 432, 434, 438, 439]
+## 4. Fecho do relatório de testes após execução
 
----
+Assim que o João concluir a execução dos casos de teste no Packet Tracer, este plano serve de base para o relatório final de testes de aceitação, substituindo o estado de cada linha por "Passou" ou "Falhou", anexando as evidências recolhidas e registando eventuais não conformidades ou correções aplicadas.
+
+## 5. Referências
+
+* Especificação de requisitos: relatorios/requisitos.md (versão 2.0).
+* Plano de endereçamento: relatorios/enderecamento-v2.md (versão 2.0).
+* Notas de revisão do pacote Packet Tracer: packet-tracer/pacote/alteracoes-do-duarte.md.
+* Plano do projeto: Plano_GANTT_WBS.pdf e Relatorio_Performance_I.pdf (Grupo 3).
