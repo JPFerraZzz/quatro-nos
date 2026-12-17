@@ -13,7 +13,7 @@ A PEN foi confirmada pelo professor como um dispositivo USB físico. Este índic
 | 1 | GANTT | Guilherme | 12/11/2026 | `relatorios/Plano_GANTT_WBS.pdf` | Entregue |
 | 2 | WBS | Guilherme | 12/11/2026 | `relatorios/Plano_GANTT_WBS.pdf` | Entregue |
 | 3 | Relatório de Performance I | Guilherme | 12/11/2026 | `relatorios/Relatorio_Performance_I.pdf` | Entregue |
-| 4 | Relatório de Performance II | Guilherme | 17/12/2026 | `relatorios/Relatorio_Performance_II.md` | Em revisão |
+| 4 | Relatório de Performance II | Guilherme | 17/12/2026 | `relatorios/Relatorio_Performance_II.md` (v1.0) | Em revisão (aguarda horas de Guilherme e João) |
 | 5 | Relatório de Performance III | Guilherme | 06/01/2027 | por confirmar (em `relatorios/`) | Pendente |
 | 6 | Atas das reuniões | Pedro | contínuo | `atas/` (inclui `modelo-ata.md`, `2026-11-10-ata.md` e `2026-12-17-ata.md`) | Em curso |
 
@@ -55,8 +55,8 @@ A PEN foi confirmada pelo professor como um dispositivo USB físico. Este índic
 | 22 | PEN (este índice e gravação física da unidade USB) | Pedro | 06/01/2027 | `relatorios/PEN-indice.md` | Em curso |
 | 23 | Apresentação | Guilherme | 07/01/2027 | por confirmar (em `relatorios/`) | Pendente |
 | 24 | Modelo de documentação standard | Pedro | 17/12/2026 | `relatorios/modelo-documento.md` | Concluído (por confirmar com docente) |
-| 25 | Conformidade da 2ª milestone | Pedro | 17/12/2026 | `relatorios/conformidade-milestone2.md` (v1.0) | Concluído (verificação final) |
-| 27 | Glossário de termos (2ª milestone) | Gonçalo | 17/12/2026 | `relatorios/glossario.md` (aguarda texto do autor) | Pendente |
+| 25 | Conformidade da 2ª milestone | Pedro | 17/12/2026 | `relatorios/conformidade-milestone2.md` (v1.1) | Concluído (verificação final) |
+| 27 | Glossário de termos (2ª milestone) | Gonçalo / João | 17/12/2026 | `relatorios/glossario.md` (v1.0) | Entregue |
 
 ## Verificação de formato (Pedro, antes de cada entrega)
 - [ ] Formato standard cumprido
