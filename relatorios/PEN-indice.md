@@ -3,9 +3,9 @@
 Fonte desta lista: plano do grupo (GANTT e WBS).
 A PEN foi confirmada pelo professor como um dispositivo USB físico. Este índice reflete a estrutura de pastas a gravar na PEN.
 
-**Formato standard exigido:** por confirmar (a confirmar com o professor pelo João)
+**Formato standard exigido:** definido em `relatorios/modelo-documento.md` (por confirmar formalmente com o docente)
 **Estrutura de pastas da PEN:** idêntica à do repositório (`atas/`, `docs/`, `packet-tracer/`, `relatorios/`).
-**Última atualização:** 2026-12-15
+**Última atualização:** 2026-12-17
 
 ## Gestão
 | N.º | Documento | Responsável | Prazo | Ficheiro / Pasta | Estado |
@@ -13,9 +13,9 @@ A PEN foi confirmada pelo professor como um dispositivo USB físico. Este índic
 | 1 | GANTT | Guilherme | 12/11/2026 | `relatorios/Plano_GANTT_WBS.pdf` | Entregue |
 | 2 | WBS | Guilherme | 12/11/2026 | `relatorios/Plano_GANTT_WBS.pdf` | Entregue |
 | 3 | Relatório de Performance I | Guilherme | 12/11/2026 | `relatorios/Relatorio_Performance_I.pdf` | Entregue |
-| 4 | Relatório de Performance II | Guilherme | 17/12/2026 | por confirmar (em `relatorios/`) | Pendente |
+| 4 | Relatório de Performance II | Guilherme | 17/12/2026 | `relatorios/Relatorio_Performance_II.md` | Em revisão |
 | 5 | Relatório de Performance III | Guilherme | 06/01/2027 | por confirmar (em `relatorios/`) | Pendente |
-| 6 | Atas das reuniões | Pedro | contínuo | `atas/` | Em curso |
+| 6 | Atas das reuniões | Pedro | contínuo | `atas/` (inclui `modelo-ata.md`, `2026-11-10-ata.md` e `2026-12-17-ata.md`) | Em curso |
 
 ## Website
 | N.º | Documento | Responsável | Prazo | Ficheiro / Pasta | Estado |
@@ -26,7 +26,7 @@ A PEN foi confirmada pelo professor como um dispositivo USB físico. Este índic
 ## Análise e desenho
 | N.º | Documento | Responsável | Prazo | Ficheiro / Pasta | Estado |
 |---|---|---|---|---|---|
-| 9 | Relatório de especificação de requisitos | Duarte | 17/12/2026 | `relatorios/requisitos.md` | Em curso |
+| 9 | Relatório de especificação de requisitos | Duarte | 17/12/2026 | `relatorios/requisitos-v2.md` (`requisitos.md` v1.0 ainda no repo) | Em revisão |
 | 10 | Plano de endereçamento e VLANs | Duarte | 17/12/2026 (proposto) | `relatorios/enderecamento-v1.md`, `relatorios/enderecamento-v2.md` | Em curso |
 | 11 | Desenho da topologia | Duarte | 17/12/2026 (proposto) | por confirmar (em `relatorios/`) | Pendente |
 | 12 | Levantamento de modelos e preços (5 a 8 equipamentos) | Diogo | 17/12/2026 | por confirmar (em `relatorios/`) | Pendente |
@@ -39,22 +39,22 @@ A PEN foi confirmada pelo professor como um dispositivo USB físico. Este índic
 ## Testes
 | N.º | Documento | Responsável | Prazo | Ficheiro / Pasta | Estado |
 |---|---|---|---|---|---|
-| 14 | Plano de testes de aceitação | Duarte | 17/12/2026 | `relatorios/plano-testes-aceitacao` (extensão por confirmar) | Em curso |
+| 14 | Plano de testes de aceitação | Duarte | 17/12/2026 | `relatorios/plano-testes-aceitacao.md` (v2.1) | Em revisão |
 | 15 | Relatório de testes de aceitação | Duarte | 17/12/2026 | por confirmar (em `relatorios/`) | Pendente |
-| 16 | Testes de sobrevivência I | João | 17/12/2026 | `relatorios/testes-sobrevivencia-1` (extensão por confirmar) | Em curso |
+| 16 | Testes de sobrevivência I | João | 17/12/2026 | `relatorios/testes-sobrevivencia-1.md` | Em curso |
 | 17 | Testes de sobrevivência finais | João | 06/01/2027 | por confirmar (em `relatorios/`) | Pendente |
 
 ## Documentação e fecho
 | N.º | Documento | Responsável | Prazo | Ficheiro / Pasta | Estado |
 |---|---|---|---|---|---|
 | 18 | Manual de instalação e manutenção (c/ configs e orçamento) | Duarte / Diogo | 06/01/2027 | por confirmar (em `relatorios/`) | Pendente |
-| 19 | Relatório científico | Pedro | 06/01/2027 | `relatorios/relatorio-cientifico-esboco.md` (versão final por confirmar) | Em curso |
+| 19 | Relatório científico | Pedro | 06/01/2027 | `relatorios/relatorio-cientifico-esboco.md` (local de publicação por confirmar) | Em curso |
 | 20 | Relatório final | Guilherme | 06/01/2027 | por confirmar (em `relatorios/`) | Pendente |
 | 21 | Autoavaliação da equipa | Guilherme | 06/01/2027 | por confirmar (em `relatorios/`) | Pendente |
 | 22 | PEN (este índice e gravação física da unidade USB) | Pedro | 06/01/2027 | `relatorios/PEN-indice.md` | Em curso |
 | 23 | Apresentação | Guilherme | 07/01/2027 | por confirmar (em `relatorios/`) | Pendente |
-| 24 | Modelo de documentação standard | Pedro | 17/12/2026 | `relatorios/modelo-documento.md` | Em revisão |
-| 25 | Conformidade da 2ª milestone | Pedro | 17/12/2026 | `relatorios/conformidade-milestone2.md` (por criar) | Pendente |
+| 24 | Modelo de documentação standard | Pedro | 17/12/2026 | `relatorios/modelo-documento.md` | Concluído (por confirmar com docente) |
+| 25 | Conformidade da 2ª milestone | Pedro | 17/12/2026 | `relatorios/conformidade-milestone2.md` | Em curso (verificação final pendente) |
 
 ## Verificação de formato (Pedro, antes de cada entrega)
 - [ ] Formato standard cumprido
